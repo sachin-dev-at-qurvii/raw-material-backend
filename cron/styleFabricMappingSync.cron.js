@@ -23,11 +23,14 @@ const syncStyleFabricMapping = async () => {
 
         const vendorSource = item.vendorSource?.trim() || '';
 
-        const blockedStockDays =
-          Number(item.blockedDays) ||
-          ['gandhi nagar', 'chandni chowk'].includes(vendorSource.toLowerCase())
-            ? 7
-            : 15;
+        // const blockedStockDays =
+        //   Number(item.blockedDays) ||
+        //   ['gandhi nagar', 'chandni chowk'].includes(vendorSource.toLowerCase())
+        //     ? 7
+        //     : 15;
+
+         const blockedStockDays =
+          Number(item.blockedDays) || VENDOR_SOURCE_MAPPING[vendorSource?.toLowerCase()?.trim()];
 
         return {
           fabricNumber,
