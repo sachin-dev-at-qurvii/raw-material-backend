@@ -162,14 +162,7 @@ const fetchStyleAverageDataFromGoogleSheet = async () => {
         const fabricWidth = width?.trim() || 'Normal';
         const multiplier = fabricWidth.toLowerCase() === 'wide' ? 1.4 : 1;
 
-        // fabrics.push({
-        //   average_xxs_xs: Number(average_xxs_xs) || 0,
-        //   average_s_m: Number(average_s_m) || 0,
-        //   average_l_xl: Number(average_l_xl) || 0,
-        //   average_2xl_3xl: Number(average_2xl_3xl) || 0,
-        //   average_4xl_5xl: Number(average_4xl_5xl) || 0,
-        //   width: width?.trim() || 'Normal',
-        // });
+     
 
         fabrics.push({
           average_xxs_xs: Number(((Number(average_xxs_xs) || 0) * multiplier).toFixed(2)),
@@ -177,7 +170,7 @@ const fetchStyleAverageDataFromGoogleSheet = async () => {
           average_l_xl: Number(((Number(average_l_xl) || 0) * multiplier).toFixed(2)),
           average_2xl_3xl: Number(((Number(average_2xl_3xl) || 0) * multiplier).toFixed(2)),
           average_4xl_5xl: Number(((Number(average_4xl_5xl) || 0) * multiplier).toFixed(2)),
-          width: fabricWidth,
+          width: 'Normal',
         });
       }
 
