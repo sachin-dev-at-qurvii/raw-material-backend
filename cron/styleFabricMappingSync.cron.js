@@ -6,6 +6,15 @@ const Stock = require('../modals/stock.modal');
 const ApiError = require('../utils/ApiError');
 
 const syncStyleFabricMapping = async () => {
+   const VENDOR_SOURCE_MAPPING = {
+    surat: 15,
+    'chandni chowk': 7,
+    'gandhi nagar': 7,
+    okhla: 7,
+    jaipur: 15,
+    ludhiana: 15,
+    banaras: 15,
+  };
   try {
     const fabricStyleMappings = await fetchFabricStyleMappingFromGoogleSheet();
 
