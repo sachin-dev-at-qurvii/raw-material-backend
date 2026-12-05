@@ -30,6 +30,7 @@ const {
   bulkEditStockLogs,
   createVerifyStocks,
   getVerifyStocksBySessionId,
+  getLatestStockRecordByFabricNumber
 } = require('../controllers/stockRecords.controller.js');
 
 // NOTE: bulk routes must be registered BEFORE the "/:id" route,
