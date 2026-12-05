@@ -537,6 +537,16 @@ const bulkEditStockLogs = async (req, res, next) => {
     next(error);
   }
 };
+const getLatestStockRecordByFabricNumber = async (req, res, next) => {
+  try {
+    const { fabric_number } = req.params;
+    const latestRecord = await StockRecords.findOne({ fabric_number }).sort({ createdAt: -1 });
+    res.status(200).json(new ApiResponse(200, 'Latest stock record fetched', latestRecord));
+  } catch (error) {
+    next(error);
+  }
+};
+
 
 module.exports = {
   getVerifyStocks,
@@ -548,4 +558,5 @@ module.exports = {
   bulkEditStockLogs,
   createVerifyStocks,
   getVerifyStocksBySessionId,
+  getLatestStockRecordByFabricNumber,
 };
