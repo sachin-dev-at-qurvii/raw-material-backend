@@ -44,5 +44,6 @@ router.post('/', createVerifyStocks);
 router.put('/:id/approve', approveStockLog);
 router.put('/:id/reject', rejectStockLog);
 router.put('/:id', updateStockLog);
+router.get('/last-added/:fabric_number', getLatestStockRecordByFabricNumber);
 
 module.exports = router;
