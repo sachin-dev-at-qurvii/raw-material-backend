@@ -2,6 +2,7 @@ const StockRecords = require('../modals/stockRecords.model.js');
 const ApiError = require('../utils/ApiError');
 const ApiResponse = require('../utils/ApiResponse');
 const Stock = require('../modals/stock.modal.js');
+const StockLog = require('../modals/stockLog.model.js');
 
 /**
  * GET /verify-stocks?page=&limit=
@@ -540,8 +541,14 @@ const bulkEditStockLogs = async (req, res, next) => {
 const getLatestStockRecordByFabricNumber = async (req, res, next) => {
   try {
     const { fabric_number } = req.params;
-    const latestRecord = await StockRecords.findOne({ fabric_number }).sort({ createdAt: -1 });
-    res.status(200).json(new ApiResponse(200, 'Latest stock record fetched', latestRecord));
+    const latestRecord = await StockRecords.find({ fabric_number });
+    const sessionIds = latestRecord.map((record) => record.session_id);
+    const sessionId = await StockLog.aggregate([
+      { $match: { $and: [{ log_id: { $in: sessionIds } }, { source: 'vendor' }] } },
+      { $sort: { createdAt: -1 } },
+      { $limit: 1 },
+    ]);
+    res.status(200).json(new ApiResponse(200, 'Latest stock record fetched', { sessionId }));
   } catch (error) {
     next(error);
   }
