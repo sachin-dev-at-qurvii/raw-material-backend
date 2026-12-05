@@ -541,14 +541,30 @@ const bulkEditStockLogs = async (req, res, next) => {
 const getLatestStockRecordByFabricNumber = async (req, res, next) => {
   try {
     const { fabric_number } = req.params;
-    const latestRecord = await StockRecords.find({ fabric_number });
-    const sessionIds = latestRecord.map((record) => record.session_id);
-    const sessionId = await StockLog.aggregate([
-      { $match: { $and: [{ log_id: { $in: sessionIds } }, { source: 'vendor' }] } },
-      { $sort: { createdAt: -1 } },
-      { $limit: 1 },
-    ]);
-    res.status(200).json(new ApiResponse(200, 'Latest stock record fetched', { sessionId }));
+
+    const record = await StockRecords.findOne({ fabric_number, is_stock_added: true,source: 'vendor' })
+      .sort({ _id: -1 })
+      .select(
+        'fabric_number fabric_name employee_number added_stock old_stock current_stock location source createdAt'
+      )
+      .lean();
+
+    if (!record) {
+      throw new ApiError(404, 'No stock record found for this fabric number');
+    }
+
+    const data = {
+      fabric_number: record.fabric_number,
+      fabric_name: record.fabric_name,
+      added_by: record.employee_number,
+      added_stock: record.added_stock,
+      current_stock: record.current_stock,
+      location: record.location,
+      source: record.source,
+      added_at: record.createdAt ?? record._id.getTimestamp(),
+    };
+
+    res.status(200).json(new ApiResponse(200, 'Latest stock record fetched', data));
   } catch (error) {
     next(error);
   }
